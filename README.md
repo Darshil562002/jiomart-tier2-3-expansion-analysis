@@ -1,99 +1,54 @@
-# JioMart Tier 2/3 Cities Expansion Analysis
+# JioMart Tier 2/3 Expansion Analysis
 
-### End-to-End Data Science Portfolio Project
+**Business question:** Which smaller Indian cities should a quick-commerce retailer expand into, and what has to change for those stores to make money?
 
-### **Disclaimer**
+![Regional performance dashboard](images/regional_performance_dashboard.png)
 
-This project has been created solely for educational and portfolio purposes to practice and demonstrate my analytical and technical skills. All data used in this project has been **synthetically generated** by me using AI tools and prompt engineering, with **JioMart** used only as an **illustrative example company**. The insights, visualizations, and recommendations presented here are **not based on real company data** and **do not represent any official information or affiliation** with JioMart or its parent organization.
-
-
-### Business Context
-**JioMart**, the digital commerce platform by Reliance Retail Ventures Ltd., is aggressively expanding into non-metro Tier 2 and Tier 3 cities across India. This project analyzes the expansion strategy, focusing on profitability optimization, logistics efficiency, and customer retention in these emerging markets.
+> **Data note.** All data in this project is **synthetic**, generated for the study. JioMart is used only as an illustrative example. Nothing here is real company data or implies any affiliation with JioMart or Reliance Retail.
 
 ---
 
-## Understanding the Problem Statement and business goals
+## The short answer
 
-**How can JioMart optimize its expansion strategy into Tier 2/3 cities to:**
-1. Improve profit margins
-2. Reduce logistics and last-mile delivery costs
-3. Minimize inventory spoilage
-4. Enhance customer retention and repeat purchases
+Tier 3 stores **lose money** (-4.0% margin vs 13.4% in metros), and logistics is the main reason: each Tier 3 delivery costs **4.5× more** and takes **7.8 hours longer**. Expansion works only if last-mile cost comes down first.
 
----
+| Region | Transactions | Revenue (₹M) | Margin | Avg delivery time | Avg logistics cost |
+|---|---:|---:|---:|---:|---:|
+| Metro | 27,221 | 136.19 | 13.40% | 1.75 h | ₹27.89 |
+| Tier 2 | 15,203 | 41.81 | 8.61% | 5.08 h | ₹53.68 |
+| Tier 3 | 7,576 | 12.78 | **-4.04%** | 9.58 h | ₹124.58 |
 
-During this project, we will showcase how to:
-1. Generate simulated datasets (stores, customers, products, transactions, inventory)
-2. Perform exploratory data analysis
-3. Create 8 comprehensive visualizations
-4. Train 3 machine learning models
-5. Generate business insights and recommendations for the business execs to make an informed decision
+## What I'd recommend
 
----
+1. **Fix last-mile first:** micro-fulfilment centres in Tier 2/3 clusters and a hub-and-spoke model, with local delivery partners.
+2. **Change the Tier 3 assortment:** lead with high-margin non-perishables (groceries, home care) to cut spoilage; add fresh lines once transit times fall.
+3. **Buy retention, not just reach:** free delivery for repeat customers, tier-based loyalty, WhatsApp marketing.
+4. **Move payments off cash-on-delivery:** UPI incentives and buy-now-pay-later partners to cut collection costs.
+5. **Price for geography:** location-based pricing to offset logistics cost, and subscription delivery slots to smooth demand.
 
-## Key Findings
+## How I got there
 
-### Regional Performance Summary
+| Step | What I did |
+|---|---|
+| Data | Simulated stores, customers, products, transactions and inventory across Metro, Tier 2 and Tier 3 (`data/`) |
+| SQL | Schema and analytical queries for regional, category and logistics cuts (`sql_scripts/`) |
+| Analysis | Exploratory analysis and 8 visual dashboards on margin, logistics, product mix and customers (`images/`) |
+| Models | Random forest and gradient boosting for margin risk and customer lifetime value; k-means for customer segments |
 
-| Region | Transactions | Revenue (₹M) | Margin % | Avg Delivery Time | Avg Logistics Cost |
-|--------|-------------|--------------|----------|-------------------|-------------------|
-| Metro | 27,221 | 136.19 | 13.40% | 1.75 hrs | ₹27.89 |
-| Tier 2 | 15,203 | 41.81 | 8.61% | 5.08 hrs | ₹53.68 |
-| Tier 3 | 7,576 | 12.78 | -4.04% | 9.58 hrs | ₹124.58 |
+<p>
+<img src="images/logistics_analysis.png" width="49%" alt="Logistics analysis">
+<img src="images/customer_segmentation.png" width="49%" alt="Customer segmentation">
+</p>
 
-### Critical Insights
+## Run it
 
-1. ** Margin Gap:** Tier 3 cities have 17.4% lower margins than Metro (-4.04% vs 13.40%)
-2. ** Logistics Challenge:** Tier 3 logistics costs are 346% higher than Metro (₹124.58 vs ₹27.89)
-3. ** Retention Gap:** Tier 3 repeat purchase rate is lower despite similar customer counts
-4. ** Delivery Delay:** Tier 3 deliveries take 7.8 hours longer than Metro (9.58h vs 1.75h)
-5. ** Spoilage Issue:** Tier 3 spoilage costs are significantly higher due to longer transit times
-6. ** Growth Potential:** 5,500+ customers in Tier 2/3 represent untapped revenue opportunity
+```bash
+pip install -r requirements.txt
+jupyter notebook JIOmart_expansion_analysis.ipynb
+```
 
----
-
-## Strategic Recommendations
-
-### 1. Optimize Last-Mile Logistics
-- Establish micro-fulfillment centers in Tier 2/3 city clusters to reduce delivery distances
-- Partner with local logistics providers familiar with regional terrain
-- Implement hub-and-spoke distribution model for better cost efficiency
-
-### 2. Improve Inventory Management
-- Deploy predictive analytics for demand forecasting in smaller markets
-- Reduce perishable inventory in Tier 3 stores (focus on non-perishables initially)
-- Implement FIFO (First-In-First-Out) strictly for fresh produce
-
-### 3. Tailor Product Assortment
-- Focus on high-margin, non-perishable categories for Tier 3 (Groceries, Home Care)
-- Gradually introduce premium products based on customer digital literacy scores
-- Create region-specific bundles (e.g., festive packs, local preferences)
-
-### 4. Enhance Customer Retention
-- Launch loyalty programs with tier-based rewards
-- Offer free delivery for repeat customers to boost retention in Tier 2/3
-- Use targeted WhatsApp marketing (high penetration in Tier 2/3)
-
-### 5. Reduce Costs Through Technology
-- Deploy route optimization software to reduce delivery time and fuel costs
-- Implement IoT sensors for cold chain monitoring to reduce spoilage
-- Use AI chatbots for customer support to reduce operational overhead
-
-### 6. Payment Method Optimization
-- Incentivize UPI payments in Tier 3 (currently COD-heavy) to reduce collection costs
-- Partner with fintech for Buy-Now-Pay-Later options to increase basket sizes
-- Educate customers on digital payment benefits through in-app tutorials
-
-### 7. Dynamic Pricing Strategy
-- Implement location-based pricing to offset higher logistics costs
-- Offer strategic discounts during off-peak seasons to move inventory
-- Test subscription models (JioMart Plus) for guaranteed delivery slots
+**Built with:** Python · pandas · NumPy · scikit-learn · matplotlib · seaborn · SQL
 
 ---
 
-## Technologies Used
-
-- **Data Processing:** pandas, numpy
-- **Visualization:** matplotlib, seaborn
-- **Machine Learning:** scikit-learn (RandomForest, GradientBoosting, KMeans)
-- **Statistical Analysis:** Python datetime, scipy (implicit)
+Darshil Shethia · [LinkedIn](https://www.linkedin.com/in/darshildipenshethia/) · MIT licence
